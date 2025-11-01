@@ -1,0 +1,10 @@
+<app-banner-h></app-banner-h>
+
+<div class="container mt-4">
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <app-card-h
+      *ngFor="let hab of habitaciones"
+      [habitacion]="hab">
+    </app-card-h>
+  </div>
+</div>

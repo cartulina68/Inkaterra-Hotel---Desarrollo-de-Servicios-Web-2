@@ -1,0 +1,33 @@
+/* ===== Contenedor principal ===== */
+.habitaciones-container {
+  background-color: #fff8f0;
+  padding: 50px 20px;
+}
+
+/* ===== Grid ===== */
+.habitaciones-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  justify-items: center;
+  align-items: start;
+}
+
+/* Cada tarjeta */
+.card-wrapper {
+  width: 100%;
+  max-width: 330px;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 1024px) {
+  .habitaciones-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .habitaciones-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,56 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-left">
+      <img
+        src="https://i.postimg.cc/MHhPBRT6/1-removebg-preview.png"
+        alt="Logo"
+        class="logo-dashboard"
+      />
+      <div class="header-text">
+        <h1 class="title">📊 Dashboard</h1>
+        <p class="subtitle">Panel de administración general</p>
+      </div>
+    </div>
+
+    <div class="user-info">
+      <i class="fas fa-user"></i>
+      <span class="user-name">
+        {{ usuario?.name || usuario?.email || 'Invitado' }}
+      </span>
+    </div>
+  </header>
+
+  <!-- PRIMER BLOQUE: CLIENTES Y HABITACIONES -->
+  <section class="dashboard-cards">
+    <div class="card" routerLink="/admin/clientes">
+      <div class="icon">👥</div>
+      <h3>Clientes</h3>
+      <p>Gestión de información de clientes.</p>
+    </div>
+
+    <div class="card" routerLink="/admin/habitaciones">
+      <div class="icon">🛏️</div>
+      <h3>Habitaciones</h3>
+      <p>Control y mantenimiento de habitaciones.</p>
+    </div>
+  </section>
+
+  <!-- SEGUNDO BLOQUE: RESERVAS Y USUARIOS -->
+  <section class="dashboard-cards">
+    <div class="card" routerLink="/admin/reservas">
+      <div class="icon">📅</div>
+      <h3>Reservas</h3>
+      <p>Ver y administrar las reservas activas.</p>
+    </div>
+
+    <div class="card" routerLink="/admin/usuarios">
+      <div class="icon">🧑‍💼</div>
+      <h3>Usuarios</h3>
+      <p>Control de usuarios del sistema.</p>
+    </div>
+  </section>
+
+  <footer class="dashboard-footer">
+    <button class="logout-btn" (click)="logout()">Desconectar</button>
+  </footer>
+</div>

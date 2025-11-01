@@ -1,0 +1,171 @@
+/* FONDO PRINCIPAL DE LA PÁGINA */
+.page-background {
+  background-color: #f2e9e4; /* fondo general */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeInBg 1s ease;
+}
+
+/* TARJETA DEL FORMULARIO */
+.form-card {
+  background-color: #fff1e6; /* fondo de la tarjeta distinto */
+  padding: 2.5rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+  width: 500px;
+  max-width: 90%;
+  animation: slideUp 0.8s ease;
+  position: relative;
+}
+
+/* TÍTULO */
+.form-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #4e342e;
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+
+/* FILAS DEL FORMULARIO */
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  animation: fadeInRow 0.8s ease forwards;
+}
+
+.form-row label {
+  width: 40%; /* labels a la izquierda */
+  font-weight: 600;
+  color: #5a3e36;
+}
+
+.form-row input,
+.form-row textarea {
+  width: 60%; /* inputs a la derecha */
+  padding: 0.6rem 0.8rem;
+  border: 2px solid #d9ad7c;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background-color: #fffdf5;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: #a0522d;
+  box-shadow: 0 0 8px rgba(160,82,45,0.25);
+}
+
+/* INPUT FILE */
+input[type="file"] {
+  margin-top: 0.3rem;
+}
+
+/* VISTA PREVIA */
+.preview {
+  text-align: center;
+  margin-top: 1rem;
+  padding: 0.8rem;
+  border-radius: 12px;
+  background-color: #fff7f0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.preview img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.preview img:hover {
+  transform: scale(1.03);
+}
+
+/* BOTONES CENTRADOS */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.actions button {
+  padding: 0.7rem 1.8rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+}
+
+.actions button[type="submit"] {
+  background-color: #a0522d;
+  color: #fff;
+  box-shadow: 0 4px 8px rgba(160,82,45,0.3);
+}
+
+.actions button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.actions button[type="submit"]:hover:not(:disabled) {
+  background-color: #8b4513;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(160,82,45,0.35);
+}
+
+.actions button[type="button"] {
+  background-color: #d9ad7c;
+  color: #3b2f2f;
+  box-shadow: 0 4px 8px rgba(217,173,124,0.25);
+}
+
+.actions button[type="button"]:hover {
+  background-color: #c5945b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(197,148,91,0.35);
+}
+
+/* ANIMACIONES */
+@keyframes fadeInBg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInRow {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .form-row label,
+  .form-row input,
+  .form-row textarea {
+    width: 100%;
+  }
+  
+  .actions {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

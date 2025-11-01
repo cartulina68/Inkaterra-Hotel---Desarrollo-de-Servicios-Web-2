@@ -1,0 +1,102 @@
+.reserva-container { /* ⬇️ ahora está 5 cm más abajo del navbar */
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  background-color: transparent; /* Mantiene el fondo limpio */
+}
+
+/* ✨ Formulario elegante */
+.reserva-form {
+  background: #fff8f0; /* Blanco hueso */
+  border-radius: 18px;
+  padding: 2.5rem 3.5rem;
+  box-shadow: 0 10px 28px rgba(141, 110, 99, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+  align-items: flex-end;
+  font-family: 'Poppins', sans-serif;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reserva-form:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 35px rgba(141, 110, 99, 0.25);
+}
+
+/* 🪶 Campos */
+.reserva-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  flex: 1;
+}
+
+.reserva-item label {
+  font-size: 0.9rem;
+  color: #5c4033;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.reserva-item input,
+.reserva-item select {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #b2957a;
+  color: #3e2723;
+  padding: 0.5rem 0;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.reserva-item input:focus,
+.reserva-item select:focus {
+  border-color: #8d6e63; /* Marrón suave */
+  color: #5c4033;
+}
+
+/* 🎨 Select personalizado */
+.reserva-item select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg fill='%238e6e4f' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1rem;
+  padding-right: 2rem;
+}
+
+.reserva-item select option {
+  background-color: #fff8f0;
+  color: #3e2723;
+}
+
+/* 🌸 Botón elegante */
+.btn-reservar {
+  background-color: #8d6e63; /* Marrón suave */
+  color: #fff;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(141, 110, 99, 0.3);
+}
+
+.btn-reservar:hover {
+  background-color: #a7845e; /* tono más cálido */
+  box-shadow: 0 8px 18px rgba(141, 110, 99, 0.4);
+  transform: translateY(-2px);
+}
+
+/* 📱 Responsivo */
+@media (max-width: 768px) {
+  .reserva-form {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 2rem;
+  }
+}

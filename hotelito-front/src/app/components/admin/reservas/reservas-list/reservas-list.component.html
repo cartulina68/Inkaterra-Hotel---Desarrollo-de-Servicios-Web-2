@@ -1,0 +1,65 @@
+<div class="admin-navbar">
+  <div class="navbar-left">
+    <!-- 🖼️ LOGO (lleva al Dashboard) -->
+    <a routerLink="/admin" class="navbar-logo">
+      <img
+        src="https://i.postimg.cc/MHhPBRT6/1-removebg-preview.png"
+        alt="Logo"
+        class="logo-navbar"
+      />
+    </a>
+
+    <!-- 🔗 ENLACES -->
+    <nav class="navbar-links">
+      <a routerLink="/admin/clientes" routerLinkActive="active">Clientes</a>
+      <a routerLink="/admin/habitaciones" routerLinkActive="active">Habitaciones</a>
+      <a routerLink="/admin/reservas" routerLinkActive="active">Reservas</a>
+      <a routerLink="/admin/usuarios" routerLinkActive="active">Usuarios</a>
+    </nav>
+  </div>
+
+  <div class="navbar-right">
+    <span class="user-name">👤 {{ usuario?.name || usuario?.email || 'Invitado' }}</span>
+    <button class="logout-btn" (click)="logout()">⏻ Cerrar sesión</button>
+  </div>
+</div>
+
+<div class="admin-card vintage">
+  <h2>Gestión de Reservas</h2>
+  <button routerLink="/admin/reservas/nueva" class="btn-agregar">+ Nueva Reserva</button>
+
+  <div class="table-wrapper">
+    <table class="tabla-reservas">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>DNI</th>
+          <th>Teléfono</th>
+          <th>Habitación</th>
+          <th>Inicio</th>
+          <th>Fin</th>
+          <th>Total</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of reservas">
+          <td>{{ r.clienteNombre || '---' }}</td>
+          <td>{{ r.clienteApellido || '---' }}</td>
+          <td>{{ r.clienteDni || '---' }}</td>
+          <td>{{ r.clienteTelefono || '---' }}</td>
+          <td>{{ r.habitacionNombre || '---' }}</td>
+          <td>{{ r.fechainicio | date:'yyyy-MM-dd' }}</td>
+          <td>{{ r.fechafin | date:'yyyy-MM-dd' }}</td>
+          <td>{{ r.total | currency:'USD':'symbol':'1.0-0' }}</td>
+          <td>{{ r.estado }}</td>
+          <td>
+            <button class="btn-eliminar" (click)="eliminar(r.reservaid)">🗑 Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="page-background">
+  <div class="form-card">
+    <h2>{{ habitacion.id ? 'Editar Habitación' : 'Nueva Habitación' }}</h2>
+    
+    <form (ngSubmit)="guardar()" #form="ngForm">
+      <div class="form-row">
+        <label>Número</label>
+        <input [(ngModel)]="habitacion.numerohabitacion" name="numerohabitacion" required>
+      </div>
+
+      <div class="form-row">
+        <label>Tipo</label>
+        <input [(ngModel)]="habitacion.tipo" name="tipo" required>
+      </div>
+
+      <div class="form-row">
+        <label>Precio por noche</label>
+        <input [(ngModel)]="habitacion.preciopornoche" name="preciopornoche" type="number" required>
+      </div>
+
+      <div class="form-row">
+        <label>Estado</label>
+        <input [(ngModel)]="habitacion.estado" name="estado" required>
+      </div>
+
+      <div class="form-row">
+        <label>Descripción</label>
+        <textarea [(ngModel)]="habitacion.descripcion" name="descripcion" rows="3"></textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Imagen</label>
+        <input [(ngModel)]="habitacion.imagen" name="imagen" placeholder="Pega una URL o sube una imagen">
+        <input type="file" (change)="onFileSelected($event)" accept="image/*">
+      </div>
+
+      <div *ngIf="habitacion.imagen" class="preview">
+        <p>Vista previa:</p>
+        <img [src]="habitacion.imagen" alt="Preview">
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="form.invalid || cargando">Guardar</button>
+        <button type="button" routerLink="/admin/habitaciones">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

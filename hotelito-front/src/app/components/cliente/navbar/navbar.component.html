@@ -1,0 +1,35 @@
+<nav class="custom-navbar">
+  <div class="navbar-container">
+    <!-- 🏨 LOGO -->
+    <a class="logo" routerLink="/cliente/inicio">
+      <img
+        src="https://i.postimg.cc/MHhPBRT6/1-removebg-preview.png"
+        alt="Logo Hotelito"
+        class="logo-img"
+      />
+    </a>
+
+    <!-- 🔗 LINKS -->
+    <div class="nav-links">
+      <a routerLink="/cliente/inicio" routerLinkActive="active" class="nav-link">Inicio</a>
+      <a routerLink="/cliente/habitaciones" routerLinkActive="active" class="nav-link">Habitaciones</a>
+      <a routerLink="/cliente/experiencia" routerLinkActive="active" class="nav-link">Experiencia</a>
+      <a routerLink="/cliente/restaurante" routerLinkActive="active" class="nav-link">Restaurante</a>
+      <a routerLink="/cliente/bar" routerLinkActive="active" class="nav-link">Bar</a>
+    </div>
+
+    <!-- ⚙️ LOGIN / USUARIO -->
+    <div class="navbar-actions">
+      <ng-container *ngIf="!usuario; else loggedIn">
+        <a class="btn-login" routerLink="/login">Ingresar</a>
+      </ng-container>
+
+      <ng-template #loggedIn>
+        <div class="user-info">
+          <span class="user-name">{{ usuario.name || usuario.email }}</span>
+          <button class="btn-logout" (click)="logout()">Desconectar</button>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</nav>

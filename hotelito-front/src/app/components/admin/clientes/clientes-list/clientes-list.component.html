@@ -1,0 +1,58 @@
+<!-- NAVBAR SUPERIOR -->
+<div class="admin-navbar">
+  <div class="navbar-left">
+    <a routerLink="/admin" class="navbar-logo">
+      <img src="https://i.postimg.cc/MHhPBRT6/1-removebg-preview.png" alt="Logo" class="logo-navbar" />
+    </a>
+    <nav class="navbar-links">
+      <a routerLink="/admin/clientes" routerLinkActive="active">Clientes</a>
+      <a routerLink="/admin/habitaciones" routerLinkActive="active">Habitaciones</a>
+      <a routerLink="/admin/reservas" routerLinkActive="active">Reservas</a>
+      <a routerLink="/admin/usuarios" routerLinkActive="active">Usuarios</a>
+    </nav>
+  </div>
+
+  <div class="navbar-right">
+    <span class="user-name">👤 {{ usuario?.name || usuario?.email || 'Invitado' }}</span>
+    <button class="logout-btn" (click)="logout()">⏻ Cerrar sesión</button>
+  </div>
+</div>
+
+<!-- CONTENIDO CENTRAL -->
+<div class="admin-container">
+  <div class="admin-card vintage">
+    <h2>Gestión de Clientes</h2>
+
+    <button routerLink="/admin/clientes/nuevo" class="btn-agregar">+ Nuevo Cliente</button>
+
+    <div class="table-wrapper">
+      <table class="tabla-clientes">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>DNI</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Nacionalidad</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of clientes">
+            <td>{{ c.nombre || '---' }}</td>
+            <td>{{ c.apellido || '---' }}</td>
+            <td>{{ c.dni || '---' }}</td>
+            <td>{{ c.email || '---' }}</td>
+            <td>{{ c.telefono || '---' }}</td>
+            <td>{{ c.nacionalidad || '---' }}</td>
+            <td>
+              <button class="btn-eliminar" (click)="eliminar(c.idcliente)">🗑 Eliminar</button>
+              <button class="btn-editar" [routerLink]="['/admin/clientes/editar', c.idcliente]">✏️ Editar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

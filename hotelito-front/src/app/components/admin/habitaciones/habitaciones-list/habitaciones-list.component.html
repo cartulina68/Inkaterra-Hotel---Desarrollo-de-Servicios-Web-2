@@ -1,0 +1,65 @@
+<div class="admin-navbar">
+  <div class="navbar-left">
+    <!-- 🖼️ LOGO con animación y enlace al Dashboard -->
+    <a routerLink="/admin" class="navbar-logo">
+      <img
+        src="https://i.postimg.cc/MHhPBRT6/1-removebg-preview.png"
+        alt="Logo"
+        class="logo-navbar"
+      />
+    </a>
+
+    <!-- 🔗 ENLACES DE NAVEGACIÓN -->
+    <nav class="navbar-links">
+      <a routerLink="/admin/clientes" routerLinkActive="active">Clientes</a>
+      <a routerLink="/admin/habitaciones" routerLinkActive="active">Habitaciones</a>
+      <a routerLink="/admin/reservas" routerLinkActive="active">Reservas</a>
+      <a routerLink="/admin/usuarios" routerLinkActive="active">Usuarios</a>
+    </nav>
+  </div>
+
+  <div class="navbar-right">
+    <span class="user-name">👤 {{ usuario?.name || usuario?.email || 'Invitado' }}</span>
+    <button class="logout-btn" (click)="logout()">⏻ Cerrar sesión</button>
+  </div>
+</div>
+
+<div class="admin-card vintage">
+  <h2>Habitaciones</h2>
+  <button routerLink="/admin/habitaciones/nueva" class="btn-agregar">+ Nueva Habitación</button>
+
+  <div class="table-wrapper">
+    <table class="tabla-habitaciones">
+      <thead>
+        <tr>
+          <th>Imagen</th>
+          <th>Número</th>
+          <th>Tipo</th>
+          <th>Precio</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let h of habitaciones">
+          <td>
+            <img
+              [src]="h.imagen || 'assets/default-room.jpg'"
+              alt="Habitación"
+              class="room-img"
+            />
+          </td>
+          <td>{{ h.numerohabitacion }}</td>
+          <td>{{ h.tipo }}</td>
+          <td>S/ {{ h.preciopornoche }}</td>
+          <td>{{ h.estado }}</td>
+          <td>
+            <button class="btn-editar" (click)="editar(h.id)">✏️</button>
+            <button class="btn-eliminar" (click)="eliminar(h.id)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

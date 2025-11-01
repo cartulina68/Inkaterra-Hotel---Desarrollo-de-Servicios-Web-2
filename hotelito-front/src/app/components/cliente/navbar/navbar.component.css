@@ -1,0 +1,151 @@
+/* =============================
+   NAVBAR TRANSPARENTE TIPO ARENNAS
+   ============================= */
+.custom-navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem 2rem;
+  z-index: 1000;
+  font-family: 'Poppins', sans-serif;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.4) 40%,
+    rgba(0, 0, 0, 0.0) 100%
+  );
+
+  border: none;
+  box-shadow: none;
+}
+
+/* Contenedor interno */
+.navbar-container {
+  max-width: 1300px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+}
+
+/* 🏨 LOGO */
+.logo-img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  transition: transform 0.4s ease, filter 0.4s ease;
+  animation: fadeIn 1.2s ease;
+}
+
+/* ✨ Animación hover (rebote leve y brillo dorado) */
+.logo-img:hover {
+  transform: scale(1.08) rotate(-3deg);
+  filter: drop-shadow(0 0 10px rgba(200, 169, 126, 0.7));
+}
+
+/* Links del navbar */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #c8a97e;
+}
+
+/* 🔸 BOTÓN INICIAR SESIÓN */
+.btn-login {
+  background-color: rgba(200,169,126,0.25);
+  border: 1px solid rgba(200,169,126,0.6);
+  color: #fff;
+  border-radius: 30px;
+  padding: 7px 20px;
+  font-size: 0.85rem;
+  letter-spacing: 0.8px;
+  font-weight: 300;
+  text-decoration: none;
+  transition: all 0.35s ease;
+}
+
+.btn-login:hover {
+  background-color: rgba(200,169,126,0.45);
+  border-color: rgba(200,169,126,0.8);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* =============================
+   SECCIÓN USUARIO ELEGANTE
+   ============================= */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #f4efe8;
+  font-family: 'Playfair Display', serif;
+}
+
+.user-name {
+  font-size: 0.95rem;
+  color: #e8dfcc;
+  letter-spacing: 0.4px;
+  font-weight: 400;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.user-name:hover {
+  color: #d4b37f;
+  border-bottom: 1px solid #d4b37f;
+}
+
+/* 🔸 Botón cerrar sesión */
+.btn-logout {
+  background-color: transparent;
+  border: 1px solid rgba(212, 179, 127, 0.35);
+  color: #f4efe8;
+  border-radius: 40px;
+  padding: 6px 18px;
+  font-size: 0.8rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.btn-logout:hover {
+  background-color: rgba(212, 179, 127, 0.25);
+  color: #fff;
+  border-color: rgba(212, 179, 127, 0.6);
+  transform: translateY(-1px);
+}
+
+/* ✨ Animación de entrada del logo */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px) scale(0.9);
+  }
+  60% {
+    transform: translateY(5px) scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

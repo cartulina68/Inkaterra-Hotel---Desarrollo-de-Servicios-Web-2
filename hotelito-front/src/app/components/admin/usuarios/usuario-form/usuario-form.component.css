@@ -1,0 +1,81 @@
+.admin-card {
+  background-color: #fffdf5;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 500px;
+  margin: 2rem auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  font-family: 'Playfair Display', serif;
+}
+
+.admin-card h2 {
+  color: #3b2f2f;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: #3b2f2f;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #d9ad7c;
+  background-color: #fffaf0;
+  font-size: 1rem;
+}
+
+div[ng-reflect-ng-for-of] {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.5rem;
+}
+
+input[type="checkbox"] {
+  margin-right: 0.5rem;
+  cursor: pointer;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  margin-top: 1.5rem;
+}
+
+button[type="submit"] {
+  background-color: #a0522d;
+  color: #fff;
+}
+
+button[type="submit"]:hover {
+  background-color: #8b4513;
+  transform: scale(1.05);
+}
+
+button[type="button"],
+button[routerLink] {
+  background-color: #f4a460;
+  color: #fff;
+  margin-left: 0.5rem;
+}
+
+button[type="button"]:hover,
+button[routerLink]:hover {
+  background-color: #d9864b;
+  transform: scale(1.05);
+}

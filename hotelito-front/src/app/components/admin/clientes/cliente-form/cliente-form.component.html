@@ -1,0 +1,33 @@
+<div class="centrador">
+  <div class="form-card">
+    <h2>{{ cliente.idcliente ? 'Editar Cliente' : 'Nuevo Cliente' }}</h2>
+    <form (ngSubmit)="guardar()">
+      <div class="columna">
+        <label>Nombre</label>
+        <input [(ngModel)]="cliente.nombre" name="nombre" required />
+
+        <label>Apellido</label>
+        <input [(ngModel)]="cliente.apellido" name="apellido" required />
+
+        <label>DNI</label>
+        <input [(ngModel)]="cliente.dni" name="dni" required />
+      </div>
+
+      <div class="columna">
+        <label>Email</label>
+        <input [(ngModel)]="cliente.email" name="email" type="email" required />
+
+        <label>Teléfono</label>
+        <input [(ngModel)]="cliente.telefono" name="telefono" />
+
+        <label>Nacionalidad</label>
+        <input [(ngModel)]="cliente.nacionalidad" name="nacionalidad" />
+      </div>
+
+      <div class="botones">
+        <button type="submit" class="btn-guardar">💾 Guardar</button>
+        <button routerLink="/admin/clientes" type="button" class="btn-cancelar">↩ Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

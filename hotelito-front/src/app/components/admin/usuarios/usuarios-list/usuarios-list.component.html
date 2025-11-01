@@ -1,0 +1,56 @@
+<div class="admin-navbar">
+  <div class="navbar-left">
+    <!-- 🖼️ LOGO (lleva al Dashboard) -->
+    <a routerLink="/admin" class="navbar-logo">
+      <img
+        src="https://i.postimg.cc/MHhPBRT6/1-removebg-preview.png"
+        alt="Logo"
+        class="logo-navbar"
+      />
+    </a>
+
+    <!-- 🔗 ENLACES -->
+    <nav class="navbar-links">
+      <a routerLink="/admin/clientes" routerLinkActive="active">Clientes</a>
+      <a routerLink="/admin/habitaciones" routerLinkActive="active">Habitaciones</a>
+      <a routerLink="/admin/reservas" routerLinkActive="active">Reservas</a>
+      <a routerLink="/admin/usuarios" routerLinkActive="active">Usuarios</a>
+    </nav>
+  </div>
+
+  <div class="navbar-right">
+    <span class="user-name">👤 {{ usuario?.name || usuario?.email || 'Invitado' }}</span>
+    <button class="logout-btn" (click)="logout()">⏻ Cerrar sesión</button>
+  </div>
+</div>
+
+<div class="admin-card vintage">
+  <h2>Usuarios</h2>
+  <button routerLink="/admin/usuarios/nuevo" class="btn-agregar">+ Nuevo Usuario</button>
+
+  <div class="table-wrapper">
+    <table class="tabla-usuarios">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Roles</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of usuarios">
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>
+            <span *ngFor="let rol of u.roles">{{ rol.nombre }} </span>
+          </td>
+          <td>
+            <button class="btn-editar" [routerLink]="['/admin/usuarios/editar', u.id]">✏️ Editar</button>
+            <button class="btn-eliminar" (click)="eliminar(u.id)">🗑️ Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

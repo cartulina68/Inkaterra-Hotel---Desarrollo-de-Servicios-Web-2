@@ -1,0 +1,132 @@
+/* ===== CARD PRINCIPAL ===== */
+.admin-card {
+  background-color: #fffdf5;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 650px;
+  margin: 2rem auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  font-family: 'Playfair Display', serif;
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeIn 0.6s forwards;
+}
+
+/* ===== TITULO ===== */
+.admin-card h2 {
+  color: #3b2f2f;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  animation: slideDown 0.6s ease forwards;
+}
+
+/* ===== FORMULARIO ===== */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: #3b2f2f;
+}
+
+input, select {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #d9ad7c;
+  background-color: #fffaf0;
+  font-size: 1rem;
+  color: #3b2f2f;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, select:focus {
+  border-color: #a0522d;
+  box-shadow: 0 0 8px rgba(160,82,45,0.3);
+}
+
+input[readonly] {
+  background-color: #f0e6d2;
+}
+
+select {
+  cursor: pointer;
+}
+
+/* ===== CLIENTE NUEVO ===== */
+.cliente-nuevo {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px dashed #d9ad7c;
+  border-radius: 8px;
+  background-color: #fdf6ed;
+  animation: fadeIn 0.5s forwards;
+}
+
+/* ===== BOTONES ===== */
+.botones {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.8rem;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button[type="submit"] {
+  background-color: #a0522d;
+  color: #fff;
+}
+
+button[type="submit"]:disabled {
+  background-color: #d9ad7c;
+  cursor: not-allowed;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: #8b4513;
+  transform: scale(1.05);
+}
+
+button[type="button"] {
+  background-color: #f4a460;
+  color: #fff;
+}
+
+button[type="button"]:hover {
+  background-color: #d9864b;
+  transform: scale(1.05);
+}
+
+/* ===== MENSAJES ===== */
+.error-msg {
+  color: #c0392b;
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+.success-msg {
+  color: #27ae60;
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  0% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}

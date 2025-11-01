@@ -1,0 +1,220 @@
+/* =========================================================
+   🌅 BANNER EXPERIENCIA
+   ========================================================= */
+.banner-experiencia {
+    position: relative;
+    background-image: url('https://i.pinimg.com/736x/41/a7/17/41a717a39547f8686efa7ed0085e18d4.jpg'); 
+    background-size: cover;
+    background-position: center;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInBanner 1.5s ease forwards;
+}
+
+.banner-overlay {
+    background-color: rgba(0, 0, 0, 0.45); 
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.banner-titulo {
+    color: white;
+    font-size: 3rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+    animation: fadeSlideUp 1.5s ease forwards;
+}
+
+/* =========================================================
+   🍃 SECCIÓN EXPERIENCIA
+   ========================================================= */
+.experiencia-section {
+    background-color: #f9f4ef;
+    padding: 5rem 2rem;
+    font-family: 'Georgia', serif;
+    color: #5c4b3d;
+    overflow: hidden;
+}
+
+.contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* === BLOQUES DE EXPERIENCIA === */
+.spa-contenido,
+.experiencia-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 5rem;
+    flex-wrap: wrap;
+    animation: fadeSlideUp 1.2s ease forwards;
+}
+
+.spa-texto,
+.experiencia-texto {
+    flex: 1 1 300px;
+    max-width: 450px;
+}
+
+.spa-titulo,
+.experiencia-titulo {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    position: relative;
+}
+
+.spa-titulo::after,
+.experiencia-titulo::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #a17950;
+    margin-top: 8px;
+    border-radius: 2px;
+}
+
+.spa-descripcion,
+.experiencia-descripcion {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #3e372e;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+.btn-reservar {
+    background-color: #a17950;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-reservar:hover {
+    background-color: #8f6a40;
+    transform: translateY(-3px);
+}
+
+/* === IMÁGENES === */
+.spa-imagen,
+.experiencia-imagen {
+    flex: 1 1 400px;
+    text-align: center;
+    max-width: 500px;
+    animation: floatSlow 5s ease-in-out infinite;
+}
+
+.spa-imagen img,
+.experiencia-imagen img {
+    width: 100%;
+    border-radius: 50% 50% 0 0;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.spa-imagen img:hover,
+.experiencia-imagen img:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* === CENA ROMÁNTICA === */
+.cena-romantica {
+    flex-direction: row-reverse; 
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto 5rem;
+}
+
+.cena-romantica .experiencia-texto,
+.cena-romantica .experiencia-imagen {
+    flex: 1 1 45%;
+}
+
+/* === BAR ABAJO (centrado) === */
+.bar-abajo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 6rem; 
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    animation: fadeSlideUp 1.5s ease forwards;
+}
+
+/* =========================================================
+   💫 ANIMACIONES
+   ========================================================= */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px);}
+    100% { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeSlideUp {
+    0% { opacity: 0; transform: translateY(40px);}
+    100% { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0);}
+    50% { transform: translateY(-12px);}
+}
+
+/* =========================================================
+   📱 RESPONSIVE
+   ========================================================= */
+@media (max-width: 992px) {
+    .spa-contenido,
+    .experiencia-item,
+    .cena-romantica {
+        flex-direction: column !important;
+        text-align: center;
+    }
+
+    .spa-texto,
+    .experiencia-texto {
+        max-width: 100%;
+    }
+
+    .spa-imagen img,
+    .experiencia-imagen img {
+        max-width: 350px;
+    }
+}
+
+@media (max-width: 600px) {
+    .banner-titulo {
+        font-size: 2.2rem;
+    }
+
+    .spa-imagen img,
+    .experiencia-imagen img {
+        max-width: 280px;
+    }
+
+    .spa-titulo,
+    .experiencia-titulo {
+        font-size: 1.6rem;
+    }
+}

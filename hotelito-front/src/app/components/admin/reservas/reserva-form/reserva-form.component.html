@@ -1,0 +1,69 @@
+<div class="admin-card">
+  <h2>{{ reserva.reservaid ? 'Editar Reserva' : 'Nueva Reserva' }}</h2>
+
+  <form (ngSubmit)="guardar()" #form="ngForm">
+    <!-- Selección de Cliente Existente o Nuevo -->
+    <label>Cliente</label>
+    <select [(ngModel)]="reserva.clienteid" name="clienteid" [disabled]="crearClienteNuevo" (change)="crearClienteNuevo=false">
+      <option [ngValue]="null">-- Selecciona cliente --</option>
+      <option *ngFor="let c of clientes" [value]="c.idcliente">
+        {{ c.nombre }} {{ c.apellido }}
+      </option>
+    </select>
+
+    <label>
+      <input type="checkbox" [(ngModel)]="crearClienteNuevo" name="crearClienteNuevo"> Crear cliente nuevo
+    </label>
+
+    <!-- Campos Cliente Nuevo -->
+    <div *ngIf="crearClienteNuevo" class="cliente-nuevo">
+      <label>Nombre</label>
+      <input [(ngModel)]="reserva.nombre" name="nombre" required>
+
+      <label>Apellido</label>
+      <input [(ngModel)]="reserva.apellido" name="apellido" required>
+
+      <label>DNI</label>
+      <input [(ngModel)]="reserva.dni" name="dni" maxlength="20" required>
+
+      <label>Email</label>
+      <input [(ngModel)]="reserva.email" name="email" type="email" required>
+
+      <label>Teléfono</label>
+      <input [(ngModel)]="reserva.telefono" name="telefono" required>
+    </div>
+
+    <!-- Habitaciones -->
+    <label>Habitación</label>
+    <select [(ngModel)]="reserva.habitacionid" name="habitacionid" required (change)="onHabitacionChange()">
+      <option [ngValue]="null">-- Selecciona habitación --</option>
+      <option *ngFor="let h of habitaciones" [value]="h.id">
+        {{ h.tipo }} - N°{{ h.numerohabitacion }} ({{ h.preciopornoche | currency:'USD' }})
+      </option>
+    </select>
+
+    <!-- Fechas -->
+    <label>Fecha Inicio</label>
+    <input [(ngModel)]="reserva.fechainicio" name="fechainicio" type="date" (change)="calcularTotal()" required>
+
+    <label>Fecha Fin</label>
+    <input [(ngModel)]="reserva.fechafin" name="fechafin" type="date" (change)="calcularTotal()" required>
+
+    <!-- Precio y total -->
+    <label>Precio por noche</label>
+    <input [value]="precioHabitacion | currency:'USD'" readonly>
+
+    <label>Total</label>
+    <input [(ngModel)]="reserva.total" name="total" type="number" readonly>
+
+    <!-- Estado -->
+    <label>Estado</label>
+    <input [(ngModel)]="reserva.estado" name="estado" required placeholder="Pendiente, Confirmada, etc.">
+
+    <!-- Botones -->
+    <div class="botones">
+      <button type="submit" [disabled]="form.invalid">💾 Guardar</button>
+      <button type="button" routerLink="/admin/reservas">↩ Cancelar</button>
+    </div>
+  </form>
+</div>

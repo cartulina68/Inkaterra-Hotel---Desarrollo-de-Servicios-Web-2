@@ -1,0 +1,8 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #fff8f0; /* Blanco hueso elegante */
+  font-family: 'Poppins', sans-serif;
+  color: #3e2723; /* Texto suave marrón */
+}

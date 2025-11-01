@@ -1,0 +1,22 @@
+<div class="admin-card">
+  <h2>{{ usuario.id ? 'Editar Usuario' : 'Nuevo Usuario' }}</h2>
+
+  <form (ngSubmit)="guardar()">
+    <label>Nombre</label>
+    <input [(ngModel)]="usuario.name" name="name" required />
+
+    <label>Email</label>
+    <input [(ngModel)]="usuario.email" name="email" type="email" required />
+
+    <label>Contraseña</label>
+    <input [(ngModel)]="usuario.password" name="password" type="password" required />
+
+    <label>Roles</label>
+    <div *ngFor="let rol of roles">
+      <input type="checkbox" [value]="rol" (change)="toggleRol(rol, $event)" /> {{ rol.nombre }}
+    </div>
+
+    <button type="submit">Guardar</button>
+    <button routerLink="/admin/usuarios">Cancelar</button>
+  </form>
+</div>

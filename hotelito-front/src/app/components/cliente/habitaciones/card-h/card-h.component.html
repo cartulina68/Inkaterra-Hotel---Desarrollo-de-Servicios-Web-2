@@ -1,0 +1,23 @@
+<div class="col">
+  <div class="card h-100 shadow-sm">
+    <img
+      [src]="habitacion.imagen || 'https://via.placeholder.com/280x200'"
+      class="card-img-top"
+      [alt]="habitacion.tipo">
+
+    <div class="card-body">
+      <h5 class="card-title">
+        {{ habitacion.tipo }} - {{ habitacion.numerohabitacion }}
+      </h5>
+      <p class="card-text">{{ habitacion.descripcion }}</p>
+    </div>
+
+    <div class="card-footer">
+      <strong>Precio:</strong>
+      {{ habitacion.preciopornoche | currency:'USD':'symbol':'1.0-0' }}
+      <button class="btn btn-primary mt-2 w-100" (click)="reservar()">
+        Reservar
+      </button>
+    </div>
+  </div>
+</div>

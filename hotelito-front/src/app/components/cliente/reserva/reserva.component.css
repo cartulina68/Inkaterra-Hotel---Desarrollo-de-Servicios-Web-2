@@ -1,0 +1,158 @@
+/* =========================================================
+   🌎 Fondo general
+   ========================================================= */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #fff8f0; /* Blanco hueso */
+  font-family: 'Poppins', sans-serif;
+  color: #3e2723;
+}
+
+/* =========================================================
+   🌟 Contenedor principal
+   ========================================================= */
+.container {
+  margin-top: 2cm; /* baja el contenido debajo del navbar */
+  padding: 40px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* =========================================================
+   🌅 Imágenes
+   ========================================================= */
+img.img-fluid {
+  border-radius: 18px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+img.img-fluid:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* =========================================================
+   💳 Info de habitación
+   ========================================================= */
+h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #5c4033;
+  text-align: center;
+  font-weight: 700;
+}
+
+p {
+  font-size: 1rem;
+  color: #4e342e;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   📝 Formulario
+   ========================================================= */
+form {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(141,110,99,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+form:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(141,110,99,0.25);
+}
+
+.form-label {
+  font-weight: 600;
+  color: #3e2723;
+}
+
+input.form-control {
+  border-radius: 10px;
+  border: 1px solid #c7b8aa;
+  background-color: #fff8f0;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+  color: #3e2723;
+}
+
+input.form-control:focus {
+  border-color: #8e6e4f;
+  box-shadow: 0 0 8px rgba(142,110,79,0.3);
+  outline: none;
+  background-color: #fff;
+}
+
+/* =========================================================
+   🌸 Botón tierra elegante
+   ========================================================= */
+.btn-primary {
+  background-color: #8d6e63;
+  border-color: #8d6e63;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  color: #fff;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(141,110,99,0.3);
+}
+
+.btn-primary:hover {
+  background-color: #a7845e;
+  border-color: #a7845e;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(141,110,99,0.4);
+}
+
+/* =========================================================
+   🕶 Modal
+   ========================================================= */
+.modal-content {
+  border-radius: 18px;
+  background-color: #fff8f0;
+  animation: modalFade 0.5s ease-in-out;
+  box-shadow: 0 8px 25px rgba(141,110,99,0.25);
+}
+
+.modal-title {
+  color: #5c4033;
+  font-weight: 700;
+}
+
+.modal-body p {
+  font-size: 1rem;
+  color: #3e2723;
+}
+
+/* =========================================================
+   💫 Animaciones
+   ========================================================= */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px);}
+  100% { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes modalFade {
+  0% { opacity: 0; transform: scale(0.9);}
+  100% { opacity: 1; transform: scale(1);}
+}
+
+/* =========================================================
+   📱 Responsive
+   ========================================================= */
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+  }
+
+  img.img-fluid {
+    margin-bottom: 20px;
+  }
+
+  form {
+    padding: 20px;
+  }
+}

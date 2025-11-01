@@ -1,0 +1,37 @@
+<div class="reserva-container">
+  <form class="reserva-form" (ngSubmit)="reservar()">
+    <div class="reserva-item">
+      <label for="checkin">Desde el</label>
+      <input type="date" id="checkin" [(ngModel)]="reserva.fechainicio" name="fechainicio" required />
+    </div>
+
+    <div class="reserva-item">
+      <label for="checkout">Hasta el</label>
+      <input type="date" id="checkout" [(ngModel)]="reserva.fechafin" name="fechafin" required />
+    </div>
+
+    <div class="reserva-item">
+      <label for="habitacion">Habitación</label>
+      <select id="habitacion" [(ngModel)]="reserva.habitacion.id" name="habitacion" required (change)="calcularTotal()">
+        <option value="0" disabled selected>Selecciona una habitación</option>
+        <option *ngFor="let h of habitaciones" [value]="h.id">
+          {{ h.tipo }} - {{ h.numerohabitacion }}
+        </option>
+      </select>
+    </div>
+
+    <div class="reserva-item">
+      <label for="estado">Estado</label>
+      <input type="text" id="estado" [(ngModel)]="reserva.estado" name="estado" readonly />
+    </div>
+
+    <div class="reserva-item">
+      <label for="total">Total (S/)</label>
+      <input type="number" id="total" [(ngModel)]="reserva.total" name="total" readonly />
+    </div>
+
+    <div class="reserva-item">
+      <button type="submit" class="btn-reservar">Consultar</button>
+    </div>
+  </form>
+</div>
